@@ -46,7 +46,7 @@ delete_old_log() {
 # Monitors if PID of process exists and calls f_start() if not. Also calls f_stop() if "/stop" file is present
 # NOTE: Blocking until interrupted / killed or "/stop" file is present
 # Args:
-#   1: Process name (e.g. nfqws)
+#   1: Process name (e.g. nfqws2)
 #   2: Non-blocking function to (re)start the process
 #   3: Function to stop the process
 #   4: Path to log file
@@ -109,8 +109,8 @@ watchdog() {
 }
 
 # Functions to start / stop zapret
-zapret_start() { "$_ZAPRET_DIR_INT/init.d/sysv/zapret" start; }
-zapret_stop() { "$_ZAPRET_DIR_INT/init.d/sysv/zapret" stop; }
+zapret_start() { "$_ZAPRET_DIR_INT/init.d/sysv/zapret2" start; }
+zapret_stop() { "$_ZAPRET_DIR_INT/init.d/sysv/zapret2" stop; }
 
 # Stops zapret, it's watchdog, removes /stop file if exists and exists with 0
 cleanup() {
@@ -124,8 +124,8 @@ cleanup() {
     fi
 
     # Stop zapret
-    local nfqws_pid=$(pidof nfqws 2>/dev/null) || nfqws_pid=
-    if [[ -n "$nfqws_pid" ]]; then
+    local nfqws2_pid=$(pidof nfqws2 2>/dev/null) || nfqws2_pid=
+    if [[ -n "$nfqws2_pid" ]]; then
         echo "Stopping zapret..." | tee -a "$_ZAPRET_LOG_FILE"
         zapret_stop | tee -a "$_ZAPRET_LOG_FILE"
     fi
@@ -163,8 +163,12 @@ fi
 ln -sf "$_DNSCRYPT_LOG_FILE" /var/log/dnscrypt-proxy.err
 "$_DNSCRYPT_DIR_INT/dnscrypt-proxy" -logfile "$_DNSCRYPT_LOG_FILE" -service start && sleep 5
 
-# Start zapret and nfqws watchdog
-watchdog "nfqws" zapret_start zapret_stop "$_ZAPRET_LOG_FILE" true &
+# Create fakes dir symlink (for zapret2)
+mkdir -p "$_ZAPRET_DIR_INT/nfq2"
+ln -sf "$_ZAPRET_DIR_INT/files/fake" "$_ZAPRET_DIR_INT/nfq2/bin"
+
+# Start zapret and nfqws2 watchdog
+watchdog "nfqws2" zapret_start zapret_stop "$_ZAPRET_LOG_FILE" true &
 zapret_watchdog_pid=$!
 echo "zapret watchdog PID: $zapret_watchdog_pid" | tee -a "$_ZAPRET_LOG_FILE"
 

@@ -47,7 +47,7 @@ cd $_ZAPRET_DIR_INT
 
 # Stop zapret first
 echo "Stopping zapret..." | tee -a "$_ZAPRET_LOG_FILE"
-"$_ZAPRET_DIR_INT/init.d/sysv/zapret" stop | tee -a "$_ZAPRET_LOG_FILE"
+"$_ZAPRET_DIR_INT/init.d/sysv/zapret2" stop | tee -a "$_ZAPRET_LOG_FILE"
 
 # Prints log file, starts zapret and removes /blockcheck file to restore watchdog
 cleanup() {
@@ -55,7 +55,7 @@ cleanup() {
 
     # Start zapret back
     echo -e "\nStarting zapret back..." | tee -a "$_ZAPRET_LOG_FILE"
-    "$_ZAPRET_DIR_INT/init.d/sysv/zapret" start | tee -a "$_ZAPRET_LOG_FILE"
+    "$_ZAPRET_DIR_INT/init.d/sysv/zapret2" start | tee -a "$_ZAPRET_LOG_FILE"
 
     # Restore zapret watchdog (see entrypoint.sh for more info)
     if [ -f "/blockcheck" ]; then rm /blockcheck; fi
@@ -63,10 +63,12 @@ cleanup() {
 trap cleanup INT TERM
 
 # Run blockcheck.sh in BATCH mode
-echo -e "\nStarting blockcheck in batch mode on domains: $DOMAINS"
+echo -e "\nStarting blockcheck2 in batch mode on domains: $DOMAINS"
 BATCH=1 \
     DOMAINS="$DOMAINS" \
+    CURL_CMD=1 \
     IPVS=4 \
+    SKIP_DNSCHECK=1 \
     ENABLE_HTTP=0 \
     ENABLE_HTTPS_TLS12=0 \
     ENABLE_HTTPS_TLS13=1 \
@@ -74,7 +76,5 @@ BATCH=1 \
     REPEATS=3 \
     PARALLEL=1 \
     SCANLEVEL=standard \
-    SKIP_IPBLOCK=1 \
-    SKIP_TPWS=1 \
     SECURE_DNS=0 \
-    ./blockcheck.sh | tee "$log_file"
+    ./blockcheck2.sh | tee "$log_file"

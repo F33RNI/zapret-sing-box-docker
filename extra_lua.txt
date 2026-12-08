@@ -1,0 +1,4 @@
+https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/lua/blobs.lua
+https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/lua/quic-upgrade.lua
+https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/lua/wssize-compensate.lua
+https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/lua/wssize-retry.lua

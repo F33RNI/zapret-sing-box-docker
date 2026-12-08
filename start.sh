@@ -100,7 +100,7 @@ if ! docker run \
     --env TZ=${TZ} \
     --volume "${dnscrypt_config_file_abs}:${_CONFIGS_DIR_INT}/dnscrypt-proxy.toml:ro" \
     --volume "${sing_box_config_file_abs}:${_CONFIGS_DIR_INT}/sing-box.json:ro" \
-    --volume "${zapret_config_file_abs}:${_CONFIGS_DIR_INT}/zapret.conf:ro" \
+    --volume "${zapret_config_file_abs}:${_CONFIGS_DIR_INT}/zapret2.conf:ro" \
     --volume "${logs_dir_abs}:${_LOGS_DIR_INT}" \
     --name "zapret-sing-box-docker" \
     ${run_type[@]} "f33rni/zapret-sing-box-docker"; then

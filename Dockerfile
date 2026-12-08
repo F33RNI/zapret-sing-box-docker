@@ -27,7 +27,7 @@ LABEL maintainer="Fern Lane"
 # Internal paths to programs (where they will be installed) inside the image (copied from host)
 ENV _DNSCRYPT_DIR_INT="/opt/dnscrypt-proxy"
 ENV _SING_BOX_DIR_INT="/opt/sing-box"
-ENV _ZAPRET_DIR_INT="/opt/zapret"
+ENV _ZAPRET_DIR_INT="/opt/zapret2"
 
 # Internal paths to symbolic links of config files inside the container
 ENV _DNSCRYPT_CONFIG_FILE_INT="${_DNSCRYPT_DIR_INT}/dnscrypt-proxy.toml"
@@ -54,10 +54,10 @@ ENV _LOGS_DIR_INT=${_LOGS_DIR_INT}
 # Config and log files in mounted volume inside the container
 ENV _DNSCRYPT_CONFIG_FILE="${_CONFIGS_DIR_INT}/dnscrypt-proxy.toml"
 ENV _SING_BOX_CONFIG_FILE="${_CONFIGS_DIR_INT}/sing-box.json"
-ENV _ZAPRET_CONFIG_FILE="${_CONFIGS_DIR_INT}/zapret.conf"
+ENV _ZAPRET_CONFIG_FILE="${_CONFIGS_DIR_INT}/zapret2.conf"
 ENV _DNSCRYPT_LOG_FILE="${_LOGS_DIR_INT}/dnscrypt-proxy.log"
 ENV _SING_BOX_LOG_FILE="${_LOGS_DIR_INT}/sing-box.log"
-ENV _ZAPRET_LOG_FILE="${_LOGS_DIR_INT}/zapret.log"
+ENV _ZAPRET_LOG_FILE="${_LOGS_DIR_INT}/zapret2.log"
 
 ENV container="docker"
 WORKDIR /root
