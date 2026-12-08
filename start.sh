@@ -109,7 +109,7 @@ if ! docker run \
     --env USQUE_PROXY_PORT="$USQUE_PROXY_PORT" \
     --volume "${dnscrypt_config_file_abs}:${_CONFIGS_DIR_INT}/dnscrypt-proxy.toml:ro" \
     --volume "${sing_box_config_file_abs}:${_CONFIGS_DIR_INT}/sing-box.json:ro" \
-    --volume "${zapret_config_file_abs}:${_CONFIGS_DIR_INT}/zapret.conf:ro" \
+    --volume "${zapret_config_file_abs}:${_CONFIGS_DIR_INT}/zapret2.conf:ro" \
     --volume "${usque_config_file_abs}:${_CONFIGS_DIR_INT}/usque.json:rw" \
     --volume "${logs_dir_abs}:${_LOGS_DIR_INT}" \
     --name "zapret-sing-box-docker" \

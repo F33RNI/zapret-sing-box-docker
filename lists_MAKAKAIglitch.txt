@@ -1,4 +1,3 @@
-https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/lists/dns-servers.txt
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/lists/ipset-all.txt
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/lists/ipset-exclude.txt
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/lists/list-exclude.txt

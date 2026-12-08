@@ -8,6 +8,8 @@ https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/quic_
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/quic_initial_steamcommunity_com.bin
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/quic_initial_steamstatic_com.bin
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/quic_initial_tencent_com.bin
+https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/quic_initial_www_google_com_2.bin
+https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/quic_initial_www_google_com_3.bin
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/stun2.bin
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_clienthello_4pda_to.bin
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_clienthello_5ka_ru.bin
@@ -17,4 +19,6 @@ https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_c
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_clienthello_steam_chat_com.bin
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_clienthello_steamstatic_com.bin
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_clienthello_teamspeak_com.bin
+https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_clienthello_www_google_com_2.bin
+https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_clienthello_www_google_com_3.bin
 https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin/tls_clienthello_www_sferum_ru.bin

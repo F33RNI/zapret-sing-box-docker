@@ -44,7 +44,7 @@ fi
 
 # Stop zapret (just in case. Watchdog in entrypoint.sh must stop it if /stop file is present)
 echo "Stopping zapret..." | tee -a "$_ZAPRET_LOG_FILE"
-"$_ZAPRET_DIR_INT/init.d/sysv/zapret" stop | tee -a "$_ZAPRET_LOG_FILE"
+"$_ZAPRET_DIR_INT/init.d/sysv/zapret2" stop | tee -a "$_ZAPRET_LOG_FILE"
 
 # Stop dnscrypt-proxy and restore default DNS
 echo "Stopping dnscrypt-proxy service and restoring original DNS servers..." | tee -a "$_DNSCRYPT_LOG_FILE"

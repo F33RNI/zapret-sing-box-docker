@@ -23,11 +23,11 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
-# This script downloads sing-box, zapret, dnscrypt-proxy and usque (warp implementation),
+# This script downloads sing-box, zapret2, dnscrypt-proxy and usque,
 # builds image and starts container (provide start argument)
 # NOTE: This script must ONLY be executed OUTSIDE the container
 
-_VERSION="3.4_warp"
+_VERSION="4.0_warp"
 
 # Print some cool looking ascii art :)
 echo "                ,                     .               .      .        "
@@ -75,6 +75,8 @@ if [ -z "$DOCKERFILE" ] ||
     [ -z "$ZAPRET_DIR" ] ||
     [ -z "$ZAPRET_FAKE_DIR" ] ||
     [ -z "$EXTRA_FAKES" ] ||
+    [ -z "$EXTRA_LUA" ] ||
+    [ -z "$ZAPRET_LUA_DIR" ] ||
     [ -z "$USQUE_DIR" ] ||
     [ -z "$USQUE_PROXY_MODE" ] ||
     [ -z "$USQUE_PROXY_IP" ] ||
@@ -240,28 +242,26 @@ check_download() {
     echo "$target_dir downloaded successfully"
 }
 
-# Downloads (if file starts with http) or copies fake file
+# Downloads (if file starts with http) or copies fake file / lua script
 # Args:
 #   1: URL or path to file
-get_fake_file() {
-    local fake_path="$1"
-    if [ -z "$ZAPRET_DIR" ]; then
-        echo "ERROR: ZAPRET_DIR environment variable is empty / not specified"
-        exit 1
-    fi
-    local _filename=$(basename "$fake_path")
-    if [[ "$fake_path" =~ ^https?:// ]]; then
-        if [ -f "${ZAPRET_FAKE_DIR}/${_filename}" ]; then
-            echo "Skipping ${_filename} (${ZAPRET_FAKE_DIR}/${_filename} already exists)"
+#   2: Base dir where to save
+get_extra_file() {
+    local file_path="$1"
+    local base_dir="$2"
+    local _filename=$(basename "$file_path")
+    if [[ "$file_path" =~ ^https?:// ]]; then
+        if [ -f "${base_dir}/${_filename}" ]; then
+            echo "Skipping ${_filename} (${base_dir}/${_filename} already exists)"
         else
-            echo "Downloading $fake_path -> ${ZAPRET_FAKE_DIR}/${_filename}..."
-            if ! curl_wrapper "$fake_path" "${ZAPRET_FAKE_DIR}/${_filename}"; then exit 1; fi
+            echo "Downloading $file_path -> ${base_dir}/${_filename}..."
+            if ! curl_wrapper "$file_path" "${base_dir}/${_filename}"; then exit 1; fi
         fi
-    elif [ -f "$fake_path" ]; then
-        echo "Copying $fake_path -> ${ZAPRET_FAKE_DIR}/${_filename}..."
-        cp "$fake_path" "${ZAPRET_FAKE_DIR}"
+    elif [ -f "$file_path" ]; then
+        echo "Copying $file_path -> ${base_dir}/${_filename}..."
+        cp "$file_path" "${base_dir}"
     else
-        echo "WARNING: Unknown fake file: $fake_path. Ignoring it"
+        echo "WARNING: Unknown file: $file_path. Ignoring it"
     fi
 }
 
@@ -293,9 +293,9 @@ latest_tag_name=$(echo "$release_json" | grep -oP '"tag_name": "\K.*?(?=")')
 sleep 1s
 check_download "$SING_BOX_DIR" "$download_url" "$latest_tag_name"
 
-# Download zapret
-url="https://api.github.com/repos/bol-van/zapret/releases/latest"
-echo "Checking zapret version ($url)..."
+# Download zapret2
+url="https://api.github.com/repos/bol-van/zapret2/releases/latest"
+echo "Checking zapret2 version ($url)..."
 release_json=$(curl_wrapper "$url") || {
     echo "ERROR"
     exit 1
@@ -317,11 +317,19 @@ latest_tag_name=$(echo "$release_json" | grep -oP '"tag_name": "\K.*?(?=")')
 sleep 1s
 check_download "$USQUE_DIR" "$download_url" "$latest_tag_name"
 
+# Download extra lua scripts
+if [ -f "$EXTRA_LUA" ]; then
+    # Skip empty / commented lines
+    grep -vE '^\s*#|^\s*$' "$EXTRA_LUA" | while IFS= read -r extra_url_or_file; do
+        get_extra_file "$extra_url_or_file" "$ZAPRET_LUA_DIR"
+    done || exit 1
+fi
+
 # Download extra fake files
 if [ -f "$EXTRA_FAKES" ]; then
     # Skip empty / commented lines
     grep -vE '^\s*#|^\s*$' "$EXTRA_FAKES" | while IFS= read -r extra_url_or_file; do
-        get_fake_file "$extra_url_or_file"
+        get_extra_file "$extra_url_or_file" "$ZAPRET_FAKE_DIR"
     done || exit 1
 fi
 

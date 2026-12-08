@@ -12,11 +12,13 @@ https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(ALT11).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(ALT12).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(ALT13).bat
+https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(ALT14).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(EXP).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(FAKE%20TLS%20AUTO).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(FAKE%20TLS%20AUTO%20ALT).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(FAKE%20TLS%20AUTO%20ALT2).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(FAKE%20TLS%20AUTO%20ALT3).bat
+https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(FAKE%20TLS%20AUTO%20ALT4).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(SIMPLE%20FAKE).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(SIMPLE%20FAKE%20ALT).bat
 https://raw.githubusercontent.com/MAKAKAIglitch/zapret-discord-youtube-warp/refs/heads/main/general%20(SIMPLE%20FAKE%20ALT2).bat

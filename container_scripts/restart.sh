@@ -34,15 +34,15 @@ fi
 
 # Restart zapret by stopping it (will be restarted by watchdog. See entrypoint.sh for more info)
 echo "Restarting zapret..." | tee -a "$_ZAPRET_LOG_FILE"
-"$_ZAPRET_DIR_INT/init.d/sysv/zapret" stop | tee -a "$_ZAPRET_LOG_FILE"
+"$_ZAPRET_DIR_INT/init.d/sysv/zapret2" stop | tee -a "$_ZAPRET_LOG_FILE"
 
-# Wait for zapret (nfqws) to start in 5 seconds
+# Wait for zapret (nfqws2) to start in 5 seconds
 for i in {1..10}; do
-    nfqws_pid=$(pidof nfqws)
-    [[ -n "${nfqws_pid:-}" ]] && break
+    nfqws2_pid=$(pidof nfqws2)
+    [[ -n "${nfqws2_pid:-}" ]] && break
     sleep 0.5
 done
-if [[ ! -n "${nfqws_pid:-}" ]]; then
+if [[ ! -n "${nfqws2_pid:-}" ]]; then
     echo "ERROR: zapret was unable to start in 5s" | tee -a "$_ZAPRET_LOG_FILE"
     exit 124
 fi
