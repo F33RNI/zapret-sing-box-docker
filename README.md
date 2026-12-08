@@ -1,8 +1,8 @@
 # 📦 zapret-sing-box-docker [warp branch]
 
-## Docker image with zapret, dnscrypt-proxy, sing-box and usque (Cloudflare WARP implementation)
+## Docker image with zapret2, dnscrypt-proxy and sing-box
 
-Allows you to dockerize zapret + usque + dnscrypt-proxy and access them via any proxy protocol supported by sing-box
+Allows you to dockerize zapret2 + usque + dnscrypt-proxy and access them via any proxy protocol supported by sing-box
 
 ---
 
@@ -33,11 +33,11 @@ All configs are located in `configs/` dir
 
 - sing-box official documentation: <https://sing-box.sagernet.org/configuration/>
 - dnscrypt-proxy official documentation: <https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Configuration>
-- zapret official documentation: <https://github.com/bol-van/zapret?tab=readme-ov-file#nfqws>
+- zapret2 official documentation: <https://github.com/bol-van/zapret2/blob/master/docs/manual.md>
 - usque official documentation: <https://github.com/Diniboy1123/usque?tab=readme-ov-file#usage>
 
 Use provided `strategies-converter-tester.sh` script to fetch and parse windows .bat strategies from `strategies.txt`
-and edit `configs/zapret.conf` accordingly.
+and edit `configs/zapret2.conf` accordingly.
 
 Use environemnt variables to specify other strategies / lists files, like so:
 
@@ -73,7 +73,7 @@ PORTS="127.0.0.1:2080:2080 127.0.0.1:2090:2090" TZ="Etc/UTC" ./start.sh
 
 ```shell
 # Check zapret logs
-tail -f logs/zapret.log
+tail -f logs/zapret2.log
 
 # Check dnscrypt-proxy logs
 tail -f logs/dnscrypt-proxy.log
@@ -216,6 +216,7 @@ sudo systemctl enable --now zapret-sing-box-docker.service
 ## 🌲 Dependencies and credits
 
 - <https://github.com/bol-van/zapret> 💜
+- <https://github.com/bol-van/zapret2> 💜
 - <https://github.com/DNSCrypt/dnscrypt-proxy> 💜
 - <https://github.com/SagerNet/sing-box> 💜
 - <https://github.com/Flowseal/zapret-discord-youtube> 💜
